@@ -27,6 +27,33 @@ const formatMoney = (cents) => new Intl.NumberFormat("en-US", {
   currency: "USD"
 }).format(cents / 100);
 
+function createSalePrices(salePriceCents, originalPriceCents, className) {
+  const prices = document.createElement("span");
+  prices.className = className;
+
+  const salePrice = document.createElement("strong");
+  salePrice.className = "sale-price";
+  salePrice.textContent = formatMoney(salePriceCents);
+
+  prices.append(salePrice);
+  if (Number.isSafeInteger(originalPriceCents) && originalPriceCents > salePriceCents) {
+    const originalPrice = document.createElement("s");
+    originalPrice.className = "original-price";
+    originalPrice.textContent = formatMoney(originalPriceCents);
+    prices.append(originalPrice);
+  }
+  return prices;
+}
+
+function getDiscountPercent(product) {
+  return Number.isFinite(product.discountPercent) &&
+    product.discountPercent > 0 &&
+    Number.isSafeInteger(product.originalPriceCents) &&
+    product.originalPriceCents > product.priceCents
+    ? product.discountPercent
+    : 0;
+}
+
 // Send a request to Express and turn server errors into readable messages.
 async function request(url, options = {}) {
   const response = await fetch(url, {
@@ -80,9 +107,20 @@ function showProductDetails(product) {
   const description = document.createElement("p");
   description.className = "product-detail-description";
   description.textContent = product.description;
-  const price = document.createElement("p");
-  price.className = "product-detail-price";
-  price.textContent = formatMoney(product.priceCents);
+  const prices = createSalePrices(
+    product.priceCents,
+    product.originalPriceCents,
+    "product-detail-prices"
+  );
+  const discountPercent = getDiscountPercent(product);
+  if (discountPercent) {
+    const saleLabel = document.createElement("p");
+    saleLabel.className = "product-detail-sale-label";
+    saleLabel.textContent = `${discountPercent}% off in our Christmas + Black Friday sale`;
+    details.append(category, name, description, prices, saleLabel);
+  } else {
+    details.append(category, name, description, prices);
+  }
 
   const specifications = document.createElement("ul");
   specifications.className = "product-specifications";
@@ -122,7 +160,7 @@ function showProductDetails(product) {
   buyNow.addEventListener("click", () => addProductToBag(product, true, error, purchaseButtons));
   addToBag.addEventListener("click", () => addProductToBag(product, false, error, purchaseButtons));
   actions.append(buyNow, addToBag);
-  details.append(category, name, description, price, specifications);
+  details.append(specifications);
   if (source) details.append(source);
   details.append(error, actions);
   layout.append(visual, details);
@@ -182,7 +220,15 @@ function renderProduct(product) {
   const badge = document.createElement("span");
   badge.className = "product-badge";
   badge.textContent = `${product.badge} · ${product.category}`;
-  imageWrap.append(badge);
+  const saleBadge = document.createElement("span");
+  saleBadge.className = "sale-badge";
+  const discountPercent = getDiscountPercent(product);
+  if (discountPercent) {
+    saleBadge.textContent = `${discountPercent}% OFF`;
+    imageWrap.append(badge, saleBadge);
+  } else {
+    imageWrap.append(badge);
+  }
 
   const info = document.createElement("div");
   info.className = "product-info";
@@ -196,10 +242,8 @@ function renderProduct(product) {
   const description = document.createElement("p");
   description.className = "product-description";
   description.textContent = product.description;
-  const price = document.createElement("span");
-  price.className = "product-price";
-  price.textContent = formatMoney(product.priceCents);
-  info.append(name, description, price);
+  const prices = createSalePrices(product.priceCents, product.originalPriceCents, "product-prices");
+  info.append(name, description, prices);
 
   const addButton = document.createElement("button");
   addButton.className = "add-button";
@@ -298,13 +342,21 @@ function renderBag() {
     const side = document.createElement("div");
     side.className = "bag-item-side";
     const total = document.createElement("strong");
+    total.className = "bag-item-sale-total";
     total.textContent = formatMoney(item.lineTotalCents);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove-item";
     remove.textContent = "Remove";
     remove.addEventListener("click", () => changeQuantity(item.id, 0));
-    side.append(total, remove);
+    side.append(total);
+    if (Number.isSafeInteger(item.originalPriceCents) && item.originalPriceCents > item.priceCents) {
+      const originalTotal = document.createElement("s");
+      originalTotal.className = "bag-item-original-total";
+      originalTotal.textContent = formatMoney(item.originalPriceCents * item.quantity);
+      side.append(originalTotal);
+    }
+    side.append(remove);
     row.append(image, details, side);
     content.append(row);
   });
@@ -317,6 +369,17 @@ function renderBag() {
   amount.textContent = formatMoney(state.cart.subtotalCents);
   subtotal.append(label, amount);
 
+  let savings = null;
+  if (Number.isFinite(state.cart.savingsCents) && state.cart.savingsCents > 0) {
+    savings = document.createElement("div");
+    savings.className = "savings-row";
+    const savingsLabel = document.createElement("span");
+    savingsLabel.textContent = "Christmas + Black Friday savings";
+    const savingsAmount = document.createElement("strong");
+    savingsAmount.textContent = `−${formatMoney(state.cart.savingsCents)}`;
+    savings.append(savingsLabel, savingsAmount);
+  }
+
   const shipping = document.createElement("p");
   shipping.className = "shipping-note";
   shipping.textContent = state.cart.subtotalCents >= 7500
@@ -327,7 +390,9 @@ function renderBag() {
   checkout.type = "button";
   checkout.textContent = "Continue to checkout";
   checkout.addEventListener("click", showCheckout);
-  footer.append(subtotal, shipping, checkout);
+  footer.append(subtotal);
+  if (savings) footer.append(savings);
+  footer.append(shipping, checkout);
 }
 
 // A quantity of zero means the shopper wants to remove that product.
@@ -394,6 +459,9 @@ function showCheckout() {
       <label>Postal code<input name="postalCode" autocomplete="postal-code" required maxlength="120"></label>
     </div>
     <p class="form-error" role="alert"></p>
+    ${Number.isFinite(state.cart.savingsCents) && state.cart.savingsCents > 0
+      ? `<p class="checkout-sale-note">15% Christmas + Black Friday discount applied: ${formatMoney(state.cart.savingsCents)} saved.</p>`
+      : ""}
     <button class="button button-dark full-button" type="submit">Place order · ${formatMoney(state.cart.subtotalCents)}</button>
     <button class="text-button back-to-bag" type="button">← Back to bag</button>
   `;

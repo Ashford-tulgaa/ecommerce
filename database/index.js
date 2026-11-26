@@ -2,6 +2,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 const Database = require("better-sqlite3");
 
+const saleDiscountPercent = 15;
 const databasePath = path.join(__dirname, "store.sqlite");
 fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
@@ -25,6 +26,7 @@ db.exec(`
     category TEXT NOT NULL,
     description TEXT NOT NULL,
     price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
+    sale_price_cents INTEGER NOT NULL DEFAULT 0 CHECK (sale_price_cents >= 0),
     image_url TEXT NOT NULL,
     badge TEXT,
     image_author TEXT NOT NULL DEFAULT 'Unknown',
@@ -54,19 +56,21 @@ db.exec(`
   );
 `);
 
-// Add photo-credit and specification fields to databases created by older versions.
+// Add product details and sale pricing to databases created by older versions.
 const productColumns = new Set(db.pragma("table_info(products)").map((column) => column.name));
 const productMetadataColumns = [
   ["image_author", "TEXT NOT NULL DEFAULT 'Unknown'"],
   ["image_license", "TEXT NOT NULL DEFAULT 'CC BY-SA 4.0'"],
   ["image_license_url", "TEXT NOT NULL DEFAULT 'https://creativecommons.org/licenses/by-sa/4.0/'"],
   ["image_source_url", "TEXT NOT NULL DEFAULT 'https://commons.wikimedia.org/'"],
+  ["sale_price_cents", "INTEGER NOT NULL DEFAULT 0 CHECK (sale_price_cents >= 0)"],
   ["specifications_json", "TEXT NOT NULL DEFAULT '[]'"],
   ["specification_source_url", "TEXT NOT NULL DEFAULT ''"]
 ];
 productMetadataColumns.forEach(([name, definition]) => {
   if (!productColumns.has(name)) db.exec(`ALTER TABLE products ADD COLUMN ${name} ${definition}`);
 });
+db.exec("UPDATE products SET sale_price_cents = price_cents WHERE sale_price_cents = 0");
 
 // These sample products are inserted when the shop first starts.
 const seedProducts = [
@@ -482,12 +486,12 @@ const oldSeedNames = [
 ];
 const insertProduct = db.prepare(`
     INSERT INTO products (
-      name, category, description, price_cents, image_url, badge,
+      name, category, description, price_cents, sale_price_cents, image_url, badge,
       image_author, image_license, image_license_url, image_source_url,
       specifications_json, specification_source_url
     )
     VALUES (
-      @name, @category, @description, @priceCents, @imageUrl, @badge,
+      @name, @category, @description, @priceCents, @salePriceCents, @imageUrl, @badge,
       @imageAuthor, @imageLicense, @imageLicenseUrl, @imageSourceUrl,
       @specificationsJson, @specificationSourceUrl
     )
@@ -495,7 +499,8 @@ const insertProduct = db.prepare(`
 const updateProduct = db.prepare(`
   UPDATE products
   SET name = @name, category = @category, description = @description,
-      price_cents = @priceCents, image_url = @imageUrl, badge = @badge,
+      price_cents = @priceCents, sale_price_cents = @salePriceCents,
+      image_url = @imageUrl, badge = @badge,
       image_author = @imageAuthor, image_license = @imageLicense,
       image_license_url = @imageLicenseUrl, image_source_url = @imageSourceUrl,
       specifications_json = @specificationsJson,
@@ -520,6 +525,7 @@ const productParameters = (product) => {
   const { specifications, ...fields } = product;
   return {
     ...fields,
+    salePriceCents: Math.round(fields.priceCents * (100 - saleDiscountPercent) / 100),
     specificationsJson: JSON.stringify(specifications)
   };
 };

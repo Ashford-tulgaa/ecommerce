@@ -55,7 +55,11 @@ const publicProduct = (row) => ({
   name: row.name,
   category: row.category,
   description: row.description,
-  priceCents: row.price_cents,
+  priceCents: row.sale_price_cents,
+  originalPriceCents: row.price_cents,
+  discountPercent: row.price_cents > 0
+    ? Math.round((row.price_cents - row.sale_price_cents) * 100 / row.price_cents)
+    : 0,
   imageUrl: row.image_url,
   badge: row.badge,
   imageAuthor: row.image_author,
@@ -162,18 +166,33 @@ app.post("/api/auth/logout", (req, res, next) => {
 app.get("/api/cart", (req, res) => {
   const cart = req.session.cart || {};
   const ids = Object.keys(cart).map(Number).filter(Number.isInteger);
-  if (ids.length === 0) return res.json({ items: [], subtotalCents: 0, itemCount: 0 });
+  if (ids.length === 0) {
+    return res.json({
+      items: [],
+      subtotalCents: 0,
+      originalSubtotalCents: 0,
+      savingsCents: 0,
+      itemCount: 0
+    });
+  }
 
   const placeholders = ids.map(() => "?").join(",");
   const rows = db.prepare(`SELECT * FROM products WHERE id IN (${placeholders})`).all(...ids);
   const items = rows.map((row) => ({
     ...publicProduct(row),
     quantity: cart[row.id],
-    lineTotalCents: row.price_cents * cart[row.id]
+    lineTotalCents: row.sale_price_cents * cart[row.id]
   }));
+  const subtotalCents = items.reduce((total, item) => total + item.lineTotalCents, 0);
+  const originalSubtotalCents = items.reduce(
+    (total, item) => total + item.originalPriceCents * item.quantity,
+    0
+  );
   res.json({
     items,
-    subtotalCents: items.reduce((total, item) => total + item.lineTotalCents, 0),
+    subtotalCents,
+    originalSubtotalCents,
+    savingsCents: originalSubtotalCents - subtotalCents,
     itemCount: items.reduce((total, item) => total + item.quantity, 0)
   });
 });
@@ -229,7 +248,11 @@ app.post("/api/checkout", requireUser, (req, res) => {
 
   const orderTransaction = db.transaction(() => {
     const products = entries.map(({ id, quantity }) => {
-      const product = db.prepare("SELECT id, name, price_cents FROM products WHERE id = ?").get(id);
+      const product = db.prepare(`
+        SELECT id, name, sale_price_cents AS price_cents
+        FROM products
+        WHERE id = ?
+      `).get(id);
       if (!product) throw new Error("A product in your basket is no longer available.");
       return { ...product, quantity };
     });
