@@ -1,0 +1,13 @@
+{
+  "name": "ashford-tech-store",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "database"
+  ],
+  "scripts": {
+    "start:backend": "npm --workspace backend start",
+    "dev:backend": "npm --workspace backend run dev"
+  }
+}

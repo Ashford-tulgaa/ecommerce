@@ -1,0 +1,9 @@
+{
+  "name": "ashford-tech-store-database",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

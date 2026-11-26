@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111315">
+    <meta name="description" content="Shop Apple, Samsung and Microsoft technology at Ashford Tech Store. Browse phones, computers, tablets and accessories.">
+    <title>Ashford Tech Store — technology for what’s next</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./store.css">
+    <!-- app.js connects buttons and forms on this page to the server's API. -->
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <!-- The header links jump to each brand's section in the catalogue. -->
+    <div class="announcement">Tech that moves you forward <span>Free shipping on orders over $75</span></div>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Ashford Tech Store home">Ashford<span> Tech Store</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#apple">Apple</a>
+        <a href="#samsung">Samsung</a>
+        <a href="#microsoft">Microsoft</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-account" id="account-button" type="button" aria-controls="account-panel" aria-expanded="false">Sign in</button>
+        <button class="bag-button" id="bag-button" type="button" aria-label="Open shopping basket">
+          Bag <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Large welcome area with a link down to the products. -->
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=2000&amp;q=90" alt="Modern technology and devices on a workspace">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow">Apple · Samsung · Microsoft</p>
+          <h1 id="hero-title">A smarter way<br>to move forward.</h1>
+          <p>Discover the devices that keep your ideas moving—from the brands shaping what’s next.</p>
+          <a class="button button-light" href="#catalogue">Explore the collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note"><span>01 / 03</span> Find your next favorite device</div>
+      </section>
+
+      <section class="intro section-wrap" id="catalogue">
+        <p class="eyebrow">One destination. Three icons.</p>
+        <div class="intro-copy">
+          <h2>Made for what<br><em>comes next.</em></h2>
+          <p>From pocket-sized powerhouses to workstations and play, explore standout technology from Apple, Samsung and Microsoft.</p>
+        </div>
+      </section>
+
+      <div class="catalogue-note">Demo catalogue · Prices shown in USD for illustrative purposes</div>
+      <p class="catalogue-error" id="catalogue-error" role="alert" hidden></p>
+
+      <!-- app.js replaces these sample cards with the current products from SQLite. -->
+      <section class="brand-section section-wrap" id="apple">
+        <div class="brand-heading">
+          <div><p class="eyebrow">Designed to work beautifully together</p><h2>Apple</h2></div>
+          <span id="apple-count">07 products</span>
+        </div>
+        <div class="product-grid" id="apple-grid" aria-live="polite">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/IPhone_17_Pro_%282025-12-28%29.jpg/960px-IPhone_17_Pro_%282025-12-28%29.jpg" alt="iPhone 17 Pro" loading="lazy">
+              <span class="product-badge">Apple · Phone</span>
+            </div>
+            <div class="product-info">
+              <div><h3>iPhone 17 Pro</h3><p class="product-description">Pro camera system, brilliant display and all-day performance.</p></div>
+              <span class="product-price">$1,099</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/White_iPhone_17.jpg/960px-White_iPhone_17.jpg" alt="White iPhone 17" loading="lazy">
+              <span class="product-badge">Apple · Phone</span>
+            </div>
+            <div class="product-info">
+              <div><h3>iPhone 17</h3><p class="product-description">A powerful everyday phone with a bright, immersive display.</p></div>
+              <span class="product-price">$799</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/MacBook_Air_%2813-inch%2C_M4%2C_Silver%29.jpg/960px-MacBook_Air_%2813-inch%2C_M4%2C_Silver%29.jpg" alt="Silver 13-inch MacBook Air with M4" loading="lazy">
+              <span class="product-badge">Apple · Laptop</span>
+            </div>
+            <div class="product-info">
+              <div><h3>MacBook Air 13″ M4</h3><p class="product-description">A remarkably light laptop with fast, efficient M4 performance.</p></div>
+              <span class="product-price">$999</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/MacBook_Pro_%2816-inch%2C_M4_Pro%2C_Silver%29.jpg/960px-MacBook_Pro_%2816-inch%2C_M4_Pro%2C_Silver%29.jpg" alt="Silver 16-inch MacBook Pro with M4 Pro" loading="lazy">
+              <span class="product-badge">Apple · Laptop</span>
+            </div>
+            <div class="product-info">
+              <div><h3>MacBook Pro 16″ M4 Pro</h3><p class="product-description">A 16-inch pro laptop for demanding creative and technical work.</p></div>
+              <span class="product-price">$2,499</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/IPad_Air_11-inch_%28M3%29.jpg/960px-IPad_Air_11-inch_%28M3%29.jpg" alt="11-inch iPad Air with M3" loading="lazy">
+              <span class="product-badge">Apple · Tablet</span>
+            </div>
+            <div class="product-info">
+              <div><h3>iPad Air 11″ M3</h3><p class="product-description">A versatile, lightweight tablet for notes, art and entertainment.</p></div>
+              <span class="product-price">$599</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Apple_Watch_Series_10.png/960px-Apple_Watch_Series_10.png" alt="Apple Watch Series 10" loading="lazy">
+              <span class="product-badge">Apple · Wearable</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Apple Watch Series 10</h3><p class="product-description">Health insights, activity tracking and quick connections at a glance.</p></div>
+              <span class="product-price">$399</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/AirPods_Pro_%282nd_generation%29.jpg/960px-AirPods_Pro_%282nd_generation%29.jpg" alt="AirPods Pro second generation and charging case" loading="lazy">
+              <span class="product-badge">Apple · Audio</span>
+            </div>
+            <div class="product-info">
+              <div><h3>AirPods Pro 2</h3><p class="product-description">Active noise cancellation and rich, detailed wireless sound.</p></div>
+              <span class="product-price">$249</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Products are grouped by brand; the server's product badge stores the brand name. -->
+      <section class="brand-section section-wrap" id="samsung">
+        <div class="brand-heading">
+          <div><p class="eyebrow">Bold ideas. Brilliant displays.</p><h2>Samsung</h2></div>
+          <span id="samsung-count">07 products</span>
+        </div>
+        <div class="product-grid" id="samsung-grid" aria-live="polite">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Samsung_Galaxy_S25_Ultra.jpg/960px-Samsung_Galaxy_S25_Ultra.jpg" alt="Samsung Galaxy S25 Ultra" loading="lazy">
+              <span class="product-badge">Samsung · Phone</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy S25 Ultra</h3><p class="product-description">A premium Galaxy phone with an advanced camera and S Pen.</p></div>
+              <span class="product-price">$1,299</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Galaxy_S25_Black.png/500px-Galaxy_S25_Black.png" alt="Black Samsung Galaxy S25" loading="lazy">
+              <span class="product-badge">Samsung · Phone</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy S25</h3><p class="product-description">Flagship speed and Galaxy AI features in a compact design.</p></div>
+              <span class="product-price">$799</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Samsung_Galaxy_Z_Fold6.png" alt="Navy Samsung Galaxy Z Fold6 unfolded" loading="lazy">
+              <span class="product-badge">Samsung · Foldable</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy Z Fold6</h3><p class="product-description">A pocketable phone that unfolds into a spacious multitasking screen.</p></div>
+              <span class="product-price">$1,899</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Samsung_Galaxy_Z_Flip_6.jpg/960px-Samsung_Galaxy_Z_Flip_6.jpg" alt="Samsung Galaxy Z Flip6" loading="lazy">
+              <span class="product-badge">Samsung · Foldable</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy Z Flip6</h3><p class="product-description">A pocket-friendly foldable with a flexible cover display.</p></div>
+              <span class="product-price">$1,099</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Tab_S10_Ultra_frontal_image.png/500px-Tab_S10_Ultra_frontal_image.png" alt="Front view of the Samsung Galaxy Tab S10 Ultra" loading="lazy">
+              <span class="product-badge">Samsung · Tablet</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy Tab S10 Ultra</h3><p class="product-description">A large AMOLED tablet with S Pen for work and creative flow.</p></div>
+              <span class="product-price">$1,199</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Galaxy_Watch_Ultra.jpg/960px-Galaxy_Watch_Ultra.jpg" alt="Samsung Galaxy Watch Ultra" loading="lazy">
+              <span class="product-badge">Samsung · Wearable</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy Watch Ultra</h3><p class="product-description">Durable fitness tracking and navigation for outdoor adventures.</p></div>
+              <span class="product-price">$649</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Samsung_Galaxy_Z_Flip_6_and_Buds3.jpg/960px-Samsung_Galaxy_Z_Flip_6_and_Buds3.jpg" alt="Samsung Galaxy Buds3 shown with a Galaxy Z Flip6" loading="lazy">
+              <span class="product-badge">Samsung · Audio</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Galaxy Buds3</h3><p class="product-description">Open-fit wireless earbuds with clear sound and a compact charging case.</p></div>
+              <span class="product-price">$179</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- This section uses the same product-card layout as Apple and Samsung. -->
+      <section class="brand-section section-wrap" id="microsoft">
+        <div class="brand-heading">
+          <div><p class="eyebrow">Built for work, play and everything between</p><h2>Microsoft</h2></div>
+          <span id="microsoft-count">07 products</span>
+        </div>
+        <div class="product-grid" id="microsoft-grid" aria-live="polite">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Microsoft_Surface_Laptop_7.jpg/960px-Microsoft_Surface_Laptop_7.jpg" alt="Microsoft Surface Laptop 7" loading="lazy">
+              <span class="product-badge">Microsoft · Laptop</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Surface Laptop 7</h3><p class="product-description">A refined Copilot+ PC with a vivid touchscreen and all-day battery.</p></div>
+              <span class="product-price">$999</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Surface_Pro_11_-_2.jpg/960px-Surface_Pro_11_-_2.jpg" alt="Microsoft Surface Pro 11" loading="lazy">
+              <span class="product-badge">Microsoft · 2-in-1</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Surface Pro 11</h3><p class="product-description">A flexible 2-in-1 Copilot+ PC for tablet freedom and laptop work.</p></div>
+              <span class="product-price">$999</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Surface_Laptop_Studio_-_2.jpg/960px-Surface_Laptop_Studio_-_2.jpg" alt="Microsoft Surface Laptop Studio" loading="lazy">
+              <span class="product-badge">Microsoft · Laptop</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Surface Laptop Studio</h3><p class="product-description">A powerful creative workstation with a versatile touchscreen.</p></div>
+              <span class="product-price">$1,999</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Xbox_Series_X_2.jpg/960px-Xbox_Series_X_2.jpg" alt="Xbox Series X console with controller" loading="lazy">
+              <span class="product-badge">Microsoft · Gaming</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Xbox Series X</h3><p class="product-description">Fast-loading 4K gaming with a deep library of Xbox titles.</p></div>
+              <span class="product-price">$499</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Xbox_Series_S_with_controller.jpg/960px-Xbox_Series_S_with_controller.jpg" alt="White Xbox Series S console with its controller" loading="lazy">
+              <span class="product-badge">Microsoft · Gaming</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Xbox Series S</h3><p class="product-description">All-digital next-gen gaming in a compact console.</p></div>
+              <span class="product-price">$299</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Xbox_Wireless_Controllers_%28Xbox_Series_X_Blue_Controller%2C_Xbox_One_X_Black_Controller%29.jpg/960px-Xbox_Wireless_Controllers_%28Xbox_Series_X_Blue_Controller%2C_Xbox_One_X_Black_Controller%29.jpg" alt="Xbox Series X wireless controller shown with an older Xbox controller" loading="lazy">
+              <span class="product-badge">Microsoft · Accessory</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Xbox Series X Wireless Controller</h3><p class="product-description">A comfortable Series X wireless controller for Xbox and compatible PCs.</p></div>
+              <span class="product-price">$64</span>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/MS-Arc-Mouse.jpg/960px-MS-Arc-Mouse.jpg" alt="Microsoft Arc wireless mouse" loading="lazy">
+              <span class="product-badge">Microsoft · Accessory</span>
+            </div>
+            <div class="product-info">
+              <div><h3>Microsoft Arc Mouse</h3><p class="product-description">A travel-ready Microsoft Arc wireless mouse.</p></div>
+              <span class="product-price">$79</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <details class="image-credits">
+        <summary>Product image credits and licences</summary>
+        <ul>
+          <li>iPhone 17 Pro — <a href="https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg" target="_blank" rel="noopener noreferrer">Olgierd Rudak</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></li>
+          <li>iPhone 17 — <a href="https://commons.wikimedia.org/wiki/File:White_iPhone_17.jpg" target="_blank" rel="noopener noreferrer">Ahmad Ali Karim</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></li>
+          <li>MacBook Air 13″ M4 — <a href="https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg" target="_blank" rel="noopener noreferrer">AzureSaturn</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></li>
+          <li>MacBook Pro 16″ M4 Pro — <a href="https://commons.wikimedia.org/wiki/File:MacBook_Pro_(16-inch,_M4_Pro,_Silver).jpg" target="_blank" rel="noopener noreferrer">AzureSaturn</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></li>
+          <li>iPad Air 11″ M3 — <a href="https://commons.wikimedia.org/wiki/File:IPad_Air_11-inch_(M3).jpg" target="_blank" rel="noopener noreferrer">茅野ふたば</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Apple Watch Series 10 — <a href="https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_10.png" target="_blank" rel="noopener noreferrer">KK IN HK</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" target="_blank" rel="noopener noreferrer">Public domain</a></li>
+          <li>AirPods Pro 2 — <a href="https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg" target="_blank" rel="noopener noreferrer">Hajoon0102</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Galaxy S25 Ultra — <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra.jpg" target="_blank" rel="noopener noreferrer">Jakub CA</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
+          <li>Galaxy S25 — <a href="https://commons.wikimedia.org/wiki/File:Galaxy_S25_Black.png" target="_blank" rel="noopener noreferrer">Mandy Harper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Galaxy Z Fold6 — <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Fold6.png" target="_blank" rel="noopener noreferrer">Mandy Harper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Galaxy Z Flip6 — <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Flip_6.jpg" target="_blank" rel="noopener noreferrer">Miyako Fujimiya</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
+          <li>Galaxy Tab S10 Ultra — <a href="https://commons.wikimedia.org/wiki/File:Tab_S10_Ultra_frontal_image.png" target="_blank" rel="noopener noreferrer">Hinothi1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Galaxy Watch Ultra — <a href="https://commons.wikimedia.org/wiki/File:Galaxy_Watch_Ultra.jpg" target="_blank" rel="noopener noreferrer">Kyu3a</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Galaxy Buds3 — <a href="https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Flip_6_and_Buds3.jpg" target="_blank" rel="noopener noreferrer">ScribblingGeek</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Surface Laptop 7 — <a href="https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Laptop_7.jpg" target="_blank" rel="noopener noreferrer">StrangeApparition2011</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></li>
+          <li>Surface Pro 11 — <a href="https://commons.wikimedia.org/wiki/File:Surface_Pro_11_-_2.jpg" target="_blank" rel="noopener noreferrer">Kyu3a</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Surface Laptop Studio — <a href="https://commons.wikimedia.org/wiki/File:Surface_Laptop_Studio_-_2.jpg" target="_blank" rel="noopener noreferrer">KKPCW</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Xbox Series X — <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_X_2.jpg" target="_blank" rel="noopener noreferrer">Der. Bellemer</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Xbox Series S — <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_S_with_controller.jpg" target="_blank" rel="noopener noreferrer">AsmodeanUnderscore</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Xbox Series X Wireless Controller — <a href="https://commons.wikimedia.org/wiki/File:Xbox_Wireless_Controllers_(Xbox_Series_X_Blue_Controller,_Xbox_One_X_Black_Controller).jpg" target="_blank" rel="noopener noreferrer">AlexZade</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li>Microsoft Arc Mouse — <a href="https://commons.wikimedia.org/wiki/File:MS-Arc-Mouse.jpg" target="_blank" rel="noopener noreferrer">Evan-Amos</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" target="_blank" rel="noopener noreferrer">Public domain</a></li>
+        </ul>
+      </details>
+
+      <section class="closing-banner">
+        <div>
+          <p class="eyebrow">Find your next favorite</p>
+          <h2>Make room for<br>what’s next.</h2>
+        </div>
+        <p>Three iconic brands.<br>One place to explore them all.</p>
+        <a href="#catalogue" class="round-link" aria-label="Back to catalogue">↗</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="#">Ashford<span> Tech Store</span></a>
+      <p>Apple, Samsung and Microsoft devices in one demo catalogue.</p>
+      <span>Demo store · Prices illustrative</span>
+    </footer>
+
+    <!-- The basket slides in from the side; JavaScript fills it with the user's items. -->
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="bag-panel" id="bag-panel" aria-label="Shopping basket" aria-hidden="true">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Your selection</p><h2>Your bag <span id="bag-title-count">(0)</span></h2></div>
+        <button class="icon-button" id="close-bag" type="button" aria-label="Close basket">×</button>
+      </div>
+      <div class="bag-content" id="bag-content"></div>
+      <div class="bag-footer" id="bag-footer"></div>
+    </aside>
+
+    <!-- Signed-in shoppers can open this sidebar to see their name and log out. -->
+    <aside class="account-panel" id="account-panel" aria-label="Your account" aria-hidden="true">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Ashford Tech Store</p><h2>Your account</h2></div>
+        <button class="icon-button" id="close-account" type="button" aria-label="Close account panel">×</button>
+      </div>
+      <div class="account-panel-content">
+        <p class="eyebrow">Signed in as</p>
+        <h3 id="account-name"></h3>
+        <button class="button button-dark full-button" id="logout-button" type="button">Log out</button>
+      </div>
+    </aside>
+
+    <!-- This dialog is used for both account registration and sign-in. -->
+    <dialog class="auth-dialog" id="auth-dialog">
+      <button class="icon-button dialog-close" id="close-auth" type="button" aria-label="Close sign-in dialog">×</button>
+      <p class="eyebrow">Ashford Tech Store account</p>
+      <h2 id="auth-title">Welcome back.</h2>
+      <p class="dialog-copy" id="auth-description">Sign in to continue to checkout.</p>
+      <form id="auth-form">
+        <label id="name-field" hidden>Your name<input name="name" autocomplete="name" minlength="2" maxlength="80"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+        <p class="form-error" id="auth-error" role="alert"></p>
+        <button class="button button-dark full-button" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-copy">New here?</span> <button class="text-button" id="auth-switch" type="button">Create an account</button></p>
+    </dialog>
+
+    <!-- Short messages appear here after actions such as adding an item. -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

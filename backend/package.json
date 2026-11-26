@@ -1,0 +1,18 @@
+{
+  "name": "ashford-tech-store-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API for Ashford Tech Store.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "ashford-tech-store-database": "1.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}
