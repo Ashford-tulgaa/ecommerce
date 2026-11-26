@@ -61,7 +61,9 @@ const publicProduct = (row) => ({
   imageAuthor: row.image_author,
   imageLicense: row.image_license,
   imageLicenseUrl: row.image_license_url,
-  imageSourceUrl: row.image_source_url
+  imageSourceUrl: row.image_source_url,
+  specifications: JSON.parse(row.specifications_json),
+  specificationSourceUrl: row.specification_source_url
 });
 
 // Block checkout unless this browser has signed in.

@@ -13,7 +13,8 @@ The SQLite database is created at `database/store.sqlite` on the first API start
 ## Features
 
 - Product catalogue loaded from SQLite, with products grouped by brand.
-- Product-specific Commons photos, with creator and licence credits shown in the catalogue.
+- Open a product-details modal to view product-specific specifications and manufacturer sources, add it to the basket, or buy it now.
+- Product-specific Commons photos, with creator and licence credits kept in the image-credit section.
 - Add products to a session basket, adjust quantities, or remove items.
 - Register and sign in; passwords are stored as bcrypt hashes.
 - Enter delivery details and place a simulated order.
@@ -24,7 +25,7 @@ The SQLite database is created at `database/store.sqlite` on the first API start
 1. Your browser opens `frontend/index.html` and loads its CSS and JavaScript.
 2. `frontend/app.js` asks the server for products and builds the product cards.
 3. The Express code in `backend/server.js` handles those requests and reads or writes data through the database module.
-4. `database/index.js` stores products, accounts, and orders in SQLite.
+4. `database/index.js` stores products, product specifications, accounts, and orders in SQLite.
 
 In short: the browser displays the shop, the backend handles the rules, and SQLite remembers products, accounts, and orders. The current basket is kept in the browser's server session.
 

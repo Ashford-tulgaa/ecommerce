@@ -15,6 +15,8 @@ const gridByBrand = {
 };
 const authDialog = $("#auth-dialog");
 const authForm = $("#auth-form");
+const productDialog = $("#product-dialog");
+const productDialogContent = $("#product-dialog-content");
 const bagPanel = $("#bag-panel");
 const accountPanel = $("#account-panel");
 const overlay = $("#overlay");
@@ -24,28 +26,6 @@ const formatMoney = (cents) => new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD"
 }).format(cents / 100);
-
-// Show who made each photo and the licence that allows the shop to use it.
-function createImageCredit(product) {
-  const credit = document.createElement("span");
-  credit.className = "image-credit";
-  credit.append("Photo: ");
-
-  const source = document.createElement("a");
-  source.href = product.imageSourceUrl;
-  source.target = "_blank";
-  source.rel = "noopener noreferrer";
-  source.textContent = product.imageAuthor;
-
-  const license = document.createElement("a");
-  license.href = product.imageLicenseUrl;
-  license.target = "_blank";
-  license.rel = "noopener noreferrer";
-  license.textContent = product.imageLicense;
-
-  credit.append(source, " · ", license);
-  return credit;
-}
 
 // Send a request to Express and turn server errors into readable messages.
 async function request(url, options = {}) {
@@ -76,6 +56,109 @@ function updateAccountButton() {
   $("#account-name").textContent = state.user ? state.user.name : "";
 }
 
+// Show the selected product's image, information, and purchase buttons.
+function showProductDetails(product) {
+  const layout = document.createElement("div");
+  layout.className = "product-detail-layout";
+
+  const visual = document.createElement("div");
+  visual.className = "product-detail-visual";
+  const image = document.createElement("img");
+  image.className = "product-detail-image";
+  image.src = product.imageUrl;
+  image.alt = product.name;
+  visual.append(image);
+
+  const details = document.createElement("div");
+  details.className = "product-detail-copy";
+  const category = document.createElement("p");
+  category.className = "eyebrow";
+  category.textContent = `${product.badge} · ${product.category}`;
+  const name = document.createElement("h2");
+  name.id = "product-dialog-title";
+  name.textContent = product.name;
+  const description = document.createElement("p");
+  description.className = "product-detail-description";
+  description.textContent = product.description;
+  const price = document.createElement("p");
+  price.className = "product-detail-price";
+  price.textContent = formatMoney(product.priceCents);
+
+  const specifications = document.createElement("ul");
+  specifications.className = "product-specifications";
+  product.specifications.forEach((specification) => {
+    const item = document.createElement("li");
+    const label = document.createElement("strong");
+    label.textContent = specification.label;
+    const value = document.createElement("span");
+    value.textContent = specification.value;
+    item.append(label, value);
+    specifications.append(item);
+  });
+
+  const source = product.specificationSourceUrl ? document.createElement("a") : null;
+  if (source) {
+    source.className = "specification-source";
+    source.href = product.specificationSourceUrl;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "View manufacturer specifications";
+  }
+
+  const error = document.createElement("p");
+  error.className = "form-error product-action-error";
+  error.setAttribute("role", "alert");
+  const actions = document.createElement("div");
+  actions.className = "product-detail-actions";
+  const buyNow = document.createElement("button");
+  buyNow.className = "button button-dark full-button";
+  buyNow.type = "button";
+  buyNow.textContent = "Buy now";
+  const addToBag = document.createElement("button");
+  addToBag.className = "button button-secondary full-button";
+  addToBag.type = "button";
+  addToBag.textContent = "Add to basket";
+  const purchaseButtons = [buyNow, addToBag];
+  buyNow.addEventListener("click", () => addProductToBag(product, true, error, purchaseButtons));
+  addToBag.addEventListener("click", () => addProductToBag(product, false, error, purchaseButtons));
+  actions.append(buyNow, addToBag);
+  details.append(category, name, description, price, specifications);
+  if (source) details.append(source);
+  details.append(error, actions);
+  layout.append(visual, details);
+
+  productDialogContent.replaceChildren(layout);
+  productDialog.showModal();
+}
+
+// Add one item, then either open checkout or leave the shopper in the catalogue.
+async function addProductToBag(product, buyNow, error, buttons) {
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+  error.textContent = "";
+  try {
+    await request("/api/cart", {
+      method: "POST",
+      body: JSON.stringify({ productId: product.id })
+    });
+    await refreshCart();
+    productDialog.close();
+    if (buyNow) {
+      setBagOpen(true);
+      showCheckout();
+    } else {
+      showToast(`${product.name} added to your bag.`);
+    }
+  } catch (requestError) {
+    error.textContent = requestError.message;
+  } finally {
+    buttons.forEach((button) => {
+      button.disabled = false;
+    });
+  }
+}
+
 // Turn one product from SQLite into a card the shopper can see and use.
 function renderProduct(product) {
   const card = document.createElement("article");
@@ -83,12 +166,18 @@ function renderProduct(product) {
 
   const imageWrap = document.createElement("div");
   imageWrap.className = "product-image-wrap";
+  const imageButton = document.createElement("button");
+  imageButton.className = "product-image-button";
+  imageButton.type = "button";
+  imageButton.setAttribute("aria-label", `View details for ${product.name}`);
+  imageButton.addEventListener("click", () => showProductDetails(product));
   const image = document.createElement("img");
   image.className = "product-image";
   image.src = product.imageUrl;
   image.alt = product.name;
   image.loading = "lazy";
-  imageWrap.append(image, createImageCredit(product));
+  imageButton.append(image);
+  imageWrap.append(imageButton);
 
   const badge = document.createElement("span");
   badge.className = "product-badge";
@@ -98,7 +187,12 @@ function renderProduct(product) {
   const info = document.createElement("div");
   info.className = "product-info";
   const name = document.createElement("h3");
-  name.textContent = product.name;
+  const nameButton = document.createElement("button");
+  nameButton.className = "product-name-button";
+  nameButton.type = "button";
+  nameButton.textContent = product.name;
+  nameButton.addEventListener("click", () => showProductDetails(product));
+  name.append(nameButton);
   const description = document.createElement("p");
   description.className = "product-description";
   description.textContent = product.description;
@@ -199,7 +293,7 @@ function renderBag() {
     increase.setAttribute("aria-label", `Increase ${item.name} quantity`);
     increase.addEventListener("click", () => changeQuantity(item.id, item.quantity + 1));
     quantity.append(decrease, quantityValue, increase);
-    details.append(name, category, createImageCredit(item), quantity);
+    details.append(name, category, quantity);
 
     const side = document.createElement("div");
     side.className = "bag-item-side";
@@ -388,6 +482,10 @@ $("#auth-switch").addEventListener("click", () => {
   openAuth(state.authMode === "login" ? "register" : "login");
 });
 $("#close-auth").addEventListener("click", () => authDialog.close());
+$("#close-product-dialog").addEventListener("click", () => productDialog.close());
+productDialog.addEventListener("click", (event) => {
+  if (event.target === productDialog) productDialog.close();
+});
 $("#account-button").addEventListener("click", () => {
   if (!state.user) {
     openAuth("login");
